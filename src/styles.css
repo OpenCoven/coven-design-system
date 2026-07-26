@@ -1,0 +1,11 @@
+/*
+ * coven-design · styles.css
+ * The complete default contract. Import this for the full surface language.
+ * Focused entry points remain individually importable — see package exports.
+ */
+
+@import "./tokens.css";
+@import "./themes.css";
+@import "./typography.css";
+@import "./base.css";
+@import "./components.css";

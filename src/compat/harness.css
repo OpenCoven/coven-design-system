@@ -1,0 +1,5 @@
+/*
+ * coven-design · compat/harness.css
+ * Transitional adapter for the "harness" consumer: translates host attributes
+ * and legacy aliases into the --cv-* contract. Opt-in, not a second layer.
+ */

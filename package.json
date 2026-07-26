@@ -1,0 +1,42 @@
+{
+  "name": "@opencoven/coven-design",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Canonical design tokens, CSS foundations, and agent guidance for OpenCoven surfaces.",
+  "license": "MIT",
+  "author": "OpenCoven",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenCoven/coven-design.git"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "src",
+    "README.md",
+    "PROVENANCE.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": "./src/styles.css",
+    "./tokens.css": "./src/tokens.css",
+    "./themes.css": "./src/themes.css",
+    "./typography.css": "./src/typography.css",
+    "./base.css": "./src/base.css",
+    "./components.css": "./src/components.css",
+    "./themes/product.css": "./src/themes/product.css",
+    "./tailwind.css": "./src/tailwind.css",
+    "./candidate/controls.css": "./src/candidate/controls.css",
+    "./candidate/feedback.css": "./src/candidate/feedback.css",
+    "./candidate/data.css": "./src/candidate/data.css",
+    "./candidate/application.css": "./src/candidate/application.css",
+    "./candidate/agent.css": "./src/candidate/agent.css",
+    "./candidate/embed.css": "./src/candidate/embed.css",
+    "./compat/castcodes.css": "./src/compat/castcodes.css",
+    "./compat/coven.css": "./src/compat/coven.css",
+    "./compat/harness.css": "./src/compat/harness.css",
+    "./compat/docs.css": "./src/compat/docs.css",
+    "./compat/embed.css": "./src/compat/embed.css"
+  }
+}

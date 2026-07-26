@@ -1,0 +1,5 @@
+/*
+ * coven-design · compat/docs.css
+ * Transitional adapter for the "docs" consumer: translates host attributes
+ * and legacy aliases into the --cv-* contract. Opt-in, not a second layer.
+ */

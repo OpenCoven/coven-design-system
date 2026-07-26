@@ -1,0 +1,19 @@
+/*
+ * coven-design · tailwind.css
+ * Maps the --cv-* contract onto Tailwind 4 theme variables and defines
+ * the dark-mode variant hook. Applications keep their own components.
+ */
+@import "./tokens.css";
+@import "./themes.css";
+
+@theme {
+  --color-cv-page: var(--cv-bg-page);
+  --color-cv-surface: var(--cv-bg-surface);
+  --color-cv-primary: var(--cv-accent-primary);
+  --color-cv-secondary: var(--cv-accent-secondary);
+  --color-cv-text: var(--cv-text-primary);
+  --radius-cv-surface: var(--cv-radius-surface);
+  --radius-cv-control: var(--cv-radius-control);
+}
+
+@custom-variant dark (&:where([data-cv-theme="dark"], [data-cv-theme="dark"] *));
