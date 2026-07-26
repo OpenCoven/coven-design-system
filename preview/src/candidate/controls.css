@@ -1,5 +1,135 @@
 /*
  * coven-design · candidate/controls.css
- * Opt-in, not-yet-canonical. Excluded from styles.css until validated in
- * multiple consumers. Composes existing --cv-* tokens and .cv-* primitives.
+ * Form controls & field anatomy. Opt-in. Composes --cv-* tokens.
+ * Requires themes/product.css for --cv-input-* tokens.
  */
+
+/* ---- Field anatomy ---- */
+.cv-field { display: flex; flex-direction: column; gap: var(--cv-space-2); }
+.cv-field-label {
+  color: var(--cv-text-primary);
+  font-size: var(--cv-font-size-sm);
+  font-weight: var(--cv-font-weight-medium);
+}
+.cv-field-hint { color: var(--cv-text-muted); font-size: var(--cv-font-size-xs); }
+.cv-field-error { color: var(--cv-status-danger); font-size: var(--cv-font-size-xs); }
+.cv-field-required { color: var(--cv-status-danger); margin-inline-start: 0.15em; }
+
+/* ---- Text input / textarea / select ---- */
+.cv-input,
+.cv-textarea,
+.cv-select {
+  width: 100%;
+  min-height: var(--cv-layout-control-min-height);
+  padding: var(--cv-space-2) var(--cv-space-3);
+  background: var(--cv-input-bg, var(--cv-bg-surface));
+  color: var(--cv-input-text, var(--cv-text-primary));
+  border: 1px solid var(--cv-input-border, var(--cv-border-subtle));
+  border-radius: var(--cv-radius-control);
+  font-size: var(--cv-font-size-sm);
+  transition: border-color var(--cv-motion-duration-fast) var(--cv-motion-ease-standard),
+    box-shadow var(--cv-motion-duration-fast) var(--cv-motion-ease-standard);
+}
+.cv-textarea { min-height: 5rem; resize: vertical; line-height: var(--cv-line-height-body); }
+.cv-input::placeholder,
+.cv-textarea::placeholder { color: var(--cv-input-placeholder, var(--cv-text-muted)); }
+.cv-input:hover,
+.cv-textarea:hover,
+.cv-select:hover { border-color: var(--cv-input-border-hover, var(--cv-border-strong)); }
+.cv-input:focus-visible,
+.cv-textarea:focus-visible,
+.cv-select:focus-visible {
+  outline: none;
+  border-color: var(--cv-input-border-focus, var(--cv-border-focus));
+  box-shadow: var(--cv-focus-ring);
+}
+.cv-input:disabled,
+.cv-textarea:disabled,
+.cv-select:disabled {
+  background: var(--cv-input-disabled-bg, var(--cv-bg-recessed));
+  color: var(--cv-input-disabled-text, var(--cv-text-muted));
+  cursor: not-allowed;
+}
+.cv-input[aria-invalid="true"],
+.cv-textarea[aria-invalid="true"],
+.cv-select[aria-invalid="true"] { border-color: var(--cv-input-invalid, var(--cv-status-danger)); }
+
+.cv-select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 18px) center, calc(100% - 13px) center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-inline-end: var(--cv-space-8);
+}
+
+/* ---- Input group (leading/trailing adornments) ---- */
+.cv-input-group { display: flex; align-items: stretch; }
+.cv-input-group > .cv-input { border-radius: 0; }
+.cv-input-group > :first-child { border-start-start-radius: var(--cv-radius-control); border-end-start-radius: var(--cv-radius-control); }
+.cv-input-group > :last-child { border-start-end-radius: var(--cv-radius-control); border-end-end-radius: var(--cv-radius-control); }
+.cv-input-addon {
+  display: inline-flex; align-items: center;
+  padding: 0 var(--cv-space-3);
+  background: var(--cv-surface-interactive);
+  border: 1px solid var(--cv-border-subtle);
+  color: var(--cv-text-muted);
+  font-size: var(--cv-font-size-sm);
+}
+
+/* ---- Checkbox / radio ---- */
+.cv-checkbox,
+.cv-radio {
+  appearance: none;
+  width: 1.15rem; height: 1.15rem;
+  margin: 0;
+  border: 1.5px solid var(--cv-border-strong);
+  background: var(--cv-input-bg, var(--cv-bg-surface));
+  cursor: pointer;
+  display: inline-grid; place-content: center;
+  transition: background var(--cv-motion-duration-fast) var(--cv-motion-ease-standard),
+    border-color var(--cv-motion-duration-fast) var(--cv-motion-ease-standard);
+}
+.cv-checkbox { border-radius: var(--cv-radius-inset); }
+.cv-radio { border-radius: var(--cv-radius-round); }
+.cv-checkbox::before,
+.cv-radio::before { content: ""; transform: scale(0); transition: transform var(--cv-motion-duration-fast) var(--cv-motion-ease-emphasis); }
+.cv-checkbox::before {
+  width: 0.6rem; height: 0.6rem;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  background: var(--cv-text-inverse);
+}
+.cv-radio::before { width: 0.55rem; height: 0.55rem; border-radius: var(--cv-radius-round); background: var(--cv-text-inverse); }
+.cv-checkbox:checked,
+.cv-radio:checked { background: var(--cv-accent-primary); border-color: var(--cv-accent-primary); }
+.cv-checkbox:checked::before,
+.cv-radio:checked::before { transform: scale(1); }
+.cv-checkbox:focus-visible,
+.cv-radio:focus-visible { outline: none; box-shadow: var(--cv-focus-ring); }
+.cv-choice { display: inline-flex; align-items: center; gap: var(--cv-space-2); cursor: pointer; font-size: var(--cv-font-size-sm); }
+
+/* ---- Switch ---- */
+.cv-switch {
+  appearance: none;
+  position: relative;
+  width: 2.5rem; height: 1.4rem;
+  border-radius: var(--cv-radius-round);
+  background: var(--cv-surface-interactive);
+  border: 1px solid var(--cv-border-strong);
+  cursor: pointer;
+  transition: background var(--cv-motion-duration-base) var(--cv-motion-ease-standard);
+}
+.cv-switch::after {
+  content: ""; position: absolute; top: 50%; left: 3px;
+  width: 1rem; height: 1rem; border-radius: var(--cv-radius-round);
+  background: var(--cv-text-inverse);
+  transform: translateY(-50%);
+  transition: transform var(--cv-motion-duration-base) var(--cv-motion-ease-emphasis);
+}
+.cv-switch:checked { background: var(--cv-accent-primary); border-color: var(--cv-accent-primary); }
+.cv-switch:checked::after { transform: translate(1.05rem, -50%); }
+.cv-switch:focus-visible { outline: none; box-shadow: var(--cv-focus-ring); }
+
+/* ---- Range ---- */
+.cv-range { width: 100%; accent-color: var(--cv-accent-primary); }

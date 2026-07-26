@@ -1,5 +1,36 @@
 /*
  * coven-design · candidate/embed.css
- * Opt-in, not-yet-canonical. Excluded from styles.css until validated in
- * multiple consumers. Composes existing --cv-* tokens and .cv-* primitives.
+ * Contract for surfaces rendered inside a host frame (MCP apps, iframes).
+ * Translates host vocabulary into --cv-* semantic roles and supplies
+ * system-resolvable fonts where a brand face cannot be guaranteed. Opt-in.
  */
+
+.cv-embed-tokens {
+  /* Inherit host surfaces where provided, else fall back to Coven semantics. */
+  --cv-bg-page: var(--host-bg, var(--cv-palette-ink-950));
+  --cv-bg-surface: var(--host-surface, var(--cv-palette-ink-900));
+  --cv-text-primary: var(--host-text, var(--cv-palette-ink-100));
+  --cv-text-secondary: var(--host-text-muted, var(--cv-palette-ink-300));
+  --cv-border-subtle: var(--host-border, rgb(255 255 255 / 0.12));
+  --cv-accent-primary: var(--host-accent, var(--cv-palette-violet-500));
+  --cv-radius-surface: var(--host-radius, var(--cv-radius-4));
+
+  /* Sandbox-safe stack — never assume a brand face resolves in a host frame. */
+  --cv-font-body: var(--cv-font-embed);
+  --cv-font-heading: var(--cv-font-embed);
+
+  background: var(--cv-bg-page);
+  color: var(--cv-text-primary);
+  font-family: var(--cv-font-body);
+}
+
+/* Embedded root fills its host frame and owns only its own content. */
+.cv-embed-root { min-height: 100%; padding: var(--cv-space-4); }
+
+/* Compact surface tuned for constrained embed viewports. */
+.cv-embed-card {
+  background: var(--cv-bg-surface);
+  border: 1px solid var(--cv-border-subtle);
+  border-radius: var(--cv-radius-surface);
+  padding: var(--cv-space-4);
+}

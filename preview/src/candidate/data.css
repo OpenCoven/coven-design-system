@@ -1,5 +1,117 @@
 /*
  * coven-design · candidate/data.css
- * Opt-in, not-yet-canonical. Excluded from styles.css until validated in
- * multiple consumers. Composes existing --cv-* tokens and .cv-* primitives.
+ * Tables, lists, toolbars, code, tabs, pagination. Opt-in. --cv-* tokens.
  */
+
+/* ---- Table ---- */
+.cv-table-shell { border: 1px solid var(--cv-border-subtle); border-radius: var(--cv-radius-surface); overflow: hidden; }
+.cv-table { width: 100%; border-collapse: collapse; font-size: var(--cv-font-size-sm); }
+.cv-table thead th {
+  text-align: start; font-weight: var(--cv-font-weight-semibold);
+  color: var(--cv-text-secondary);
+  background: var(--cv-surface-card-strong);
+  padding: var(--cv-space-2) var(--cv-space-3);
+  border-block-end: 1px solid var(--cv-border-subtle);
+  white-space: nowrap;
+}
+.cv-table tbody td { padding: var(--cv-space-3); border-block-end: 1px solid var(--cv-border-subtle); color: var(--cv-text-primary); }
+.cv-table tbody tr:last-child td { border-block-end: 0; }
+.cv-table-hover tbody tr:hover { background: var(--cv-surface-interactive); }
+.cv-table-selectable tbody tr[aria-selected="true"] { background: var(--cv-surface-accent-soft); }
+.cv-th-sort { cursor: pointer; user-select: none; }
+.cv-th-sort[aria-sort="ascending"]::after  { content: " ▲"; color: var(--cv-accent-primary); }
+.cv-th-sort[aria-sort="descending"]::after { content: " ▼"; color: var(--cv-accent-primary); }
+.cv-table-footer { display: flex; align-items: center; justify-content: space-between; padding: var(--cv-space-2) var(--cv-space-3); background: var(--cv-surface-card-strong); border-block-start: 1px solid var(--cv-border-subtle); color: var(--cv-text-muted); font-size: var(--cv-font-size-xs); }
+
+/* ---- Toolbar / bulk bar ---- */
+.cv-toolbar { display: flex; align-items: center; gap: var(--cv-space-3); flex-wrap: wrap; padding: var(--cv-space-2) var(--cv-space-3); }
+.cv-toolbar-spacer { flex: 1; }
+.cv-bulkbar {
+  display: flex; align-items: center; gap: var(--cv-space-3);
+  padding: var(--cv-space-2) var(--cv-space-4);
+  background: var(--cv-surface-accent-soft);
+  border-radius: var(--cv-radius-control);
+  color: var(--cv-accent-primary); font-size: var(--cv-font-size-sm);
+}
+
+/* ---- Filter chips ---- */
+.cv-chip {
+  display: inline-flex; align-items: center; gap: var(--cv-space-1);
+  padding: 0.15rem var(--cv-space-2) 0.15rem var(--cv-space-3);
+  border: 1px solid var(--cv-border-subtle); border-radius: var(--cv-radius-round);
+  background: var(--cv-surface-card); font-size: var(--cv-font-size-xs); color: var(--cv-text-secondary);
+}
+.cv-chip[data-active="true"] { background: var(--cv-surface-accent-soft); border-color: var(--cv-border-accent); color: var(--cv-accent-primary); }
+.cv-chip-remove { background: none; border: 0; color: inherit; cursor: pointer; opacity: 0.7; }
+.cv-chip-remove:hover { opacity: 1; }
+
+/* ---- Resource list ---- */
+.cv-list { display: flex; flex-direction: column; border: 1px solid var(--cv-border-subtle); border-radius: var(--cv-radius-surface); overflow: hidden; }
+.cv-list-item { display: flex; align-items: center; gap: var(--cv-space-3); padding: var(--cv-space-3) var(--cv-space-4); border-block-end: 1px solid var(--cv-border-subtle); }
+.cv-list-item:last-child { border-block-end: 0; }
+.cv-list-item-interactive { cursor: pointer; transition: background var(--cv-motion-duration-fast) var(--cv-motion-ease-standard); }
+.cv-list-item-interactive:hover { background: var(--cv-surface-interactive); }
+.cv-list-item-body { flex: 1; display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.cv-list-item-title { font-weight: var(--cv-font-weight-medium); color: var(--cv-text-primary); }
+.cv-list-item-meta { color: var(--cv-text-muted); font-size: var(--cv-font-size-xs); }
+
+/* ---- Key-value ---- */
+.cv-kv { display: grid; grid-template-columns: minmax(6rem, max-content) 1fr; gap: var(--cv-space-2) var(--cv-space-4); font-size: var(--cv-font-size-sm); }
+.cv-kv-key { color: var(--cv-text-muted); }
+.cv-kv-value { color: var(--cv-text-primary); }
+
+/* ---- Code block ---- */
+.cv-code {
+  font-family: var(--cv-font-code); font-size: var(--cv-font-size-sm);
+  background: var(--cv-bg-recessed); color: var(--cv-text-primary);
+  border: 1px solid var(--cv-border-subtle); border-radius: var(--cv-radius-surface);
+  padding: var(--cv-space-4); overflow-x: auto; line-height: var(--cv-line-height-body);
+}
+.cv-code-inline { font-family: var(--cv-font-code); font-size: 0.9em; background: var(--cv-surface-interactive); border-radius: var(--cv-radius-inset); padding: 0.1em 0.35em; }
+.cv-code-header { display: flex; align-items: center; justify-content: space-between; padding: var(--cv-space-2) var(--cv-space-3); background: var(--cv-surface-card-strong); border: 1px solid var(--cv-border-subtle); border-block-end: 0; border-start-start-radius: var(--cv-radius-surface); border-start-end-radius: var(--cv-radius-surface); font-size: var(--cv-font-size-xs); color: var(--cv-text-muted); }
+.cv-code-header + .cv-code { border-start-start-radius: 0; border-start-end-radius: 0; }
+
+/* ---- Diff ---- */
+.cv-diff-add    { background: var(--cv-diff-add-bg); color: var(--cv-diff-add-text); }
+.cv-diff-remove { background: var(--cv-diff-remove-bg); color: var(--cv-diff-remove-text); }
+.cv-diff-meta   { background: var(--cv-diff-meta-bg); color: var(--cv-diff-meta-text); }
+
+/* ---- Tabs ---- */
+.cv-tabs { display: flex; gap: var(--cv-space-1); border-block-end: 1px solid var(--cv-border-subtle); }
+.cv-tab {
+  padding: var(--cv-space-2) var(--cv-space-3); border: 0; background: none;
+  color: var(--cv-text-secondary); cursor: pointer; font-size: var(--cv-font-size-sm);
+  border-block-end: 2px solid transparent; margin-block-end: -1px;
+}
+.cv-tab:hover { color: var(--cv-text-primary); }
+.cv-tab[aria-selected="true"] { color: var(--cv-accent-primary); border-block-end-color: var(--cv-accent-primary); }
+
+/* ---- Expander ---- */
+.cv-expander { border: 1px solid var(--cv-border-subtle); border-radius: var(--cv-radius-surface); overflow: hidden; }
+.cv-expander-summary { display: flex; align-items: center; gap: var(--cv-space-2); padding: var(--cv-space-3) var(--cv-space-4); cursor: pointer; font-weight: var(--cv-font-weight-medium); list-style: none; }
+.cv-expander-summary::-webkit-details-marker { display: none; }
+.cv-expander-summary::before { content: "▸"; color: var(--cv-text-muted); transition: transform var(--cv-motion-duration-fast) var(--cv-motion-ease-standard); }
+.cv-expander[open] .cv-expander-summary::before { transform: rotate(90deg); }
+.cv-expander-body { padding: 0 var(--cv-space-4) var(--cv-space-4); color: var(--cv-text-secondary); font-size: var(--cv-font-size-sm); }
+
+/* ---- Breadcrumbs ---- */
+.cv-breadcrumbs { display: flex; align-items: center; gap: var(--cv-space-2); font-size: var(--cv-font-size-sm); color: var(--cv-text-muted); }
+.cv-breadcrumbs a { color: var(--cv-text-secondary); text-decoration: none; }
+.cv-breadcrumbs a:hover { color: var(--cv-text-primary); }
+.cv-breadcrumb-sep { color: var(--cv-text-muted); }
+
+/* ---- Pagination ---- */
+.cv-pagination { display: inline-flex; gap: var(--cv-space-1); }
+.cv-page {
+  min-width: 2rem; height: 2rem; display: inline-grid; place-content: center;
+  border: 1px solid var(--cv-border-subtle); border-radius: var(--cv-radius-inset);
+  background: var(--cv-surface-card); color: var(--cv-text-secondary); cursor: pointer;
+}
+.cv-page:hover { background: var(--cv-surface-interactive); }
+.cv-page[aria-current="page"] { background: var(--cv-accent-primary); color: var(--cv-text-inverse); border-color: var(--cv-accent-primary); }
+
+/* ---- Avatar ---- */
+.cv-avatar { width: 2.25rem; height: 2.25rem; border-radius: var(--cv-radius-round); object-fit: cover; background: var(--cv-surface-accent-soft); display: inline-grid; place-content: center; color: var(--cv-accent-primary); font-weight: var(--cv-font-weight-semibold); font-size: var(--cv-font-size-sm); }
+.cv-avatar-group { display: inline-flex; }
+.cv-avatar-group > .cv-avatar { margin-inline-start: -0.5rem; border: 2px solid var(--cv-bg-surface); }
+.cv-avatar-group > .cv-avatar:first-child { margin-inline-start: 0; }

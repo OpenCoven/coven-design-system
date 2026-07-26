@@ -1,10 +1,14 @@
 {
   "name": "@opencoven/coven-design-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Canonical design tokens, CSS foundations, and agent guidance for OpenCoven surfaces.",
   "license": "MIT",
   "author": "OpenCoven",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/coverage.mjs"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/OpenCoven/coven-design-system.git"
@@ -27,6 +31,8 @@
     "./components.css": "./src/components.css",
     "./themes/product.css": "./src/themes/product.css",
     "./tailwind.css": "./src/tailwind.css",
+    "./candidate/all.css": "./src/candidate/all.css",
+    "./candidate/blocks.css": "./src/candidate/blocks.css",
     "./candidate/controls.css": "./src/candidate/controls.css",
     "./candidate/feedback.css": "./src/candidate/feedback.css",
     "./candidate/data.css": "./src/candidate/data.css",

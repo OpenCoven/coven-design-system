@@ -1,0 +1,13 @@
+/*
+ * coven-design · candidate/all.css
+ * Convenience bundle of every opt-in candidate layer. Import this to pull the
+ * full component + block suite at once. Requires the core stack (styles.css)
+ * and themes/product.css for input/diff semantics.
+ */
+@import "./controls.css";
+@import "./feedback.css";
+@import "./data.css";
+@import "./application.css";
+@import "./agent.css";
+@import "./blocks.css";
+@import "./embed.css";

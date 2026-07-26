@@ -3,92 +3,191 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>coven-design · reference surface</title>
+  <title>coven-design · component gallery</title>
   <link rel="stylesheet" href="./src/styles.css" />
   <link rel="stylesheet" href="./src/themes/product.css" />
+  <link rel="stylesheet" href="./src/candidate/all.css" />
   <style>
-    .lab-topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: var(--cv-space-4); padding: var(--cv-space-4) var(--cv-layout-gutter);
-      border-bottom: 1px solid var(--cv-border-subtle);
-      position: sticky; top: 0; background: var(--cv-bg-page); z-index: 10;
-    }
-    .lab-brand { display: flex; align-items: center; gap: var(--cv-space-3); font-weight: var(--cv-font-weight-semibold); }
-    .lab-dot { width: 1.1rem; height: 1.1rem; border-radius: var(--cv-radius-round);
-      background: linear-gradient(135deg, var(--cv-accent-primary), var(--cv-accent-secondary)); }
-    .lab-grid { display: grid; gap: var(--cv-space-4); grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-    .swatch { border-radius: var(--cv-radius-inset); height: 3rem; border: 1px solid var(--cv-border-subtle); margin-bottom: var(--cv-space-2); }
-    .swatch-label { font-size: var(--cv-font-size-xs); color: var(--cv-text-muted); font-family: var(--cv-font-code); }
-    .row { display: flex; flex-wrap: wrap; gap: var(--cv-space-3); align-items: center; }
+    .lab-topbar { display:flex; align-items:center; justify-content:space-between; gap:var(--cv-space-4); padding:var(--cv-space-4) var(--cv-layout-gutter); border-bottom:1px solid var(--cv-border-subtle); position:sticky; top:0; background:var(--cv-bg-page); z-index:40; }
+    .lab-brand { display:flex; align-items:center; gap:var(--cv-space-3); font-weight:var(--cv-font-weight-semibold); }
+    .lab-dot { width:1.1rem; height:1.1rem; border-radius:var(--cv-radius-round); background:linear-gradient(135deg,var(--cv-accent-primary),var(--cv-accent-secondary)); }
+    .lab-wrap { max-width:var(--cv-layout-content-max); margin-inline:auto; padding:var(--cv-space-6) var(--cv-layout-gutter); }
+    .lab-block { scroll-margin-top:5rem; padding-block:var(--cv-space-6); border-block-end:1px solid var(--cv-border-subtle); }
+    .lab-block h2 { font-size:var(--cv-font-size-xl); font-weight:var(--cv-font-weight-semibold); margin-bottom:var(--cv-space-4); }
+    .lab-eyebrow { color:var(--cv-accent-primary); font-size:var(--cv-font-size-xs); font-weight:var(--cv-font-weight-semibold); letter-spacing:.08em; text-transform:uppercase; }
+    .lab-row { display:flex; flex-wrap:wrap; gap:var(--cv-space-3); align-items:center; margin-bottom:var(--cv-space-4); }
+    .lab-grid { display:grid; gap:var(--cv-space-4); grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); }
+    .lab-toc { display:flex; flex-wrap:wrap; gap:var(--cv-space-2); }
+    .lab-toc a { font-size:var(--cv-font-size-sm); color:var(--cv-text-secondary); text-decoration:none; padding:var(--cv-space-1) var(--cv-space-3); border:1px solid var(--cv-border-subtle); border-radius:var(--cv-radius-round); }
+    .lab-toc a:hover { border-color:var(--cv-border-accent); color:var(--cv-accent-primary); }
+    .swatch { height:3rem; border-radius:var(--cv-radius-inset); border:1px solid var(--cv-border-subtle); margin-bottom:var(--cv-space-1); }
+    .swatch-label { font-size:var(--cv-font-size-xs); color:var(--cv-text-muted); font-family:var(--cv-font-code); }
   </style>
 </head>
 <body>
-  <div class="cv-app-surface">
-    <div class="lab-topbar">
-      <div class="lab-brand"><span class="lab-dot"></span> coven-design <span class="cv-pill">v0.1.0</span></div>
-      <button class="cv-action cv-action-secondary" id="themeToggle" type="button">Toggle theme</button>
-    </div>
+<div class="cv-app-surface">
+  <div class="lab-topbar">
+    <div class="lab-brand"><span class="lab-dot"></span> coven-design <span class="cv-badge cv-badge-accent">v0.2.0</span></div>
+    <button class="cv-action cv-action-secondary" id="themeToggle" type="button">Toggle theme</button>
+  </div>
 
-    <header class="cv-hero">
-      <p class="cv-eyebrow">OpenCoven surface language</p>
-      <h1 class="cv-hero-title">A shared hand for every familiar.</h1>
-      <p class="cv-hero-lede">Canonical tokens, foundations, and framework-neutral primitives — so CastCodes, Coven, the harness cockpits, and docs feel like one craft while each keeps its own behavior.</p>
-      <div class="row">
-        <a class="cv-action cv-action-primary" href="#tokens">Explore tokens</a>
-        <a class="cv-action cv-action-ghost" href="https://github.com/OpenCoven/coven-design">View source</a>
-      </div>
-    </header>
+  <header class="cv-hero">
+    <p class="cv-eyebrow">OpenCoven surface language</p>
+    <h1 class="cv-hero-title">Component gallery</h1>
+    <p class="cv-hero-lede">Every primitive, control, and block in one place — tokens, controls, feedback, data, application shell, agent transcript anatomy, and page blocks. Flip the theme to see the semantic layer resolve.</p>
+    <nav class="lab-toc">
+      <a href="#tokens">Tokens</a><a href="#actions">Actions</a><a href="#controls">Controls</a>
+      <a href="#feedback">Feedback</a><a href="#data">Data</a><a href="#application">Application</a>
+      <a href="#agent">Agent</a><a href="#blocks">Blocks</a>
+    </nav>
+  </header>
 
-    <section class="cv-section" id="tokens">
-      <div class="cv-section-header"><div class="cv-section-heading">
-        <p class="cv-eyebrow">Palette</p>
-        <h2 class="cv-section-title">Accent &amp; status</h2>
-        <p class="cv-section-copy">Twilight violet leads, familiar-glow cyan supports, status rounds it out.</p>
-      </div></div>
+  <div class="lab-wrap">
+    <!-- TOKENS -->
+    <section class="lab-block" id="tokens">
+      <p class="lab-eyebrow">Foundation</p><h2>Tokens &amp; palette</h2>
       <div class="lab-grid" id="swatches"></div>
     </section>
 
-    <section class="cv-section">
-      <div class="cv-section-header"><div class="cv-section-heading">
-        <p class="cv-eyebrow">Primitives</p>
-        <h2 class="cv-section-title">Actions, cards, controls</h2>
-      </div></div>
-      <div class="row" style="margin-bottom: var(--cv-space-5)">
+    <!-- ACTIONS -->
+    <section class="lab-block" id="actions">
+      <p class="lab-eyebrow">Core</p><h2>Actions, segmented, pills</h2>
+      <div class="lab-row">
         <button class="cv-action cv-action-primary">Primary</button>
         <button class="cv-action cv-action-secondary">Secondary</button>
         <button class="cv-action cv-action-ghost">Ghost</button>
-        <span class="cv-segmented">
-          <button class="cv-segmented-item" data-active="true">Tokens</button>
-          <button class="cv-segmented-item">Themes</button>
-          <button class="cv-segmented-item">Components</button>
-        </span>
-      </div>
-      <div class="lab-grid">
-        <div class="cv-card cv-card-interactive"><h3 class="cv-section-title" style="font-size:var(--cv-font-size-lg)">Card</h3><p class="cv-section-copy">Interactive surface with elevation and accent-on-hover.</p></div>
-        <div class="cv-card"><h3 class="cv-section-title" style="font-size:var(--cv-font-size-lg)">Static card</h3><p class="cv-section-copy">Resting surface. <span class="cv-pill">pill</span></p></div>
+        <span class="cv-segmented"><button class="cv-segmented-item" data-active="true">One</button><button class="cv-segmented-item">Two</button><button class="cv-segmented-item">Three</button></span>
+        <span class="cv-pill">pill</span>
+        <span class="cv-kbd">⌘K</span>
       </div>
     </section>
 
-    <footer class="cv-section" style="border-top:1px solid var(--cv-border-subtle); color:var(--cv-text-muted); font-size:var(--cv-font-size-sm)">
-      coven-design · authored start-to-finish for OpenCoven via the double-blind method · MIT
-    </footer>
+    <!-- CONTROLS -->
+    <section class="lab-block" id="controls">
+      <p class="lab-eyebrow">Forms</p><h2>Controls</h2>
+      <div class="lab-grid">
+        <div class="cv-field"><label class="cv-field-label">Email <span class="cv-field-required">*</span></label><input class="cv-input" placeholder="you@coven.dev" /><span class="cv-field-hint">We never share it.</span></div>
+        <div class="cv-field"><label class="cv-field-label">Runtime</label><select class="cv-select"><option>copilot</option><option>grok</option></select></div>
+        <div class="cv-field"><label class="cv-field-label">Notes</label><textarea class="cv-textarea" placeholder="Say more…"></textarea></div>
+        <div class="cv-field"><label class="cv-field-label">Invalid</label><input class="cv-input" aria-invalid="true" value="nope" /><span class="cv-field-error">That won't do.</span></div>
+      </div>
+      <div class="lab-row" style="margin-top:var(--cv-space-4)">
+        <label class="cv-choice"><input type="checkbox" class="cv-checkbox" checked /> Checkbox</label>
+        <label class="cv-choice"><input type="radio" name="r" class="cv-radio" checked /> Radio</label>
+        <label class="cv-choice"><input type="checkbox" class="cv-switch" checked /> Switch</label>
+        <input type="range" class="cv-range" style="max-width:12rem" />
+      </div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section class="lab-block" id="feedback">
+      <p class="lab-eyebrow">Status</p><h2>Feedback</h2>
+      <div class="lab-row">
+        <span class="cv-badge">neutral</span><span class="cv-badge cv-badge-accent">accent</span>
+        <span class="cv-badge cv-badge-success">success</span><span class="cv-badge cv-badge-warning">warning</span>
+        <span class="cv-badge cv-badge-danger">danger</span><span class="cv-badge cv-badge-info cv-badge-dot">live</span>
+      </div>
+      <div class="cv-alert cv-alert-accent" style="margin-bottom:var(--cv-space-3)"><div class="cv-alert-body"><div class="cv-alert-title">Heads up</div><div class="cv-alert-copy">This is an accent alert with a leading rule.</div></div><button class="cv-alert-dismiss">×</button></div>
+      <div class="cv-alert cv-alert-danger" style="margin-bottom:var(--cv-space-4)"><div class="cv-alert-body"><div class="cv-alert-title">Something broke</div><div class="cv-alert-copy">A danger alert. Fail closed.</div></div></div>
+      <div class="lab-row">
+        <div class="cv-spinner"></div>
+        <div class="cv-progress" style="max-width:14rem"><div class="cv-progress-bar" style="width:62%"></div></div>
+        <span class="cv-tooltip"><button class="cv-action cv-action-secondary">Hover me</button><span class="cv-tooltip-bubble">Tooltip text</span></span>
+        <div class="cv-toast"><div class="cv-status-dot cv-status-dot-success"></div> Saved</div>
+      </div>
+      <div class="lab-grid" style="margin-top:var(--cv-space-4)">
+        <div class="cv-card"><div class="cv-skeleton cv-skeleton-text" style="width:70%"></div><div class="cv-skeleton cv-skeleton-text" style="width:90%"></div><div class="cv-skeleton cv-skeleton-text" style="width:50%"></div></div>
+        <div class="cv-empty"><div class="cv-empty-glyph">◇</div><div class="cv-empty-title">Nothing here yet</div><p>Create your first trial to begin.</p></div>
+      </div>
+    </section>
+
+    <!-- DATA -->
+    <section class="lab-block" id="data">
+      <p class="lab-eyebrow">Data</p><h2>Tables, lists, code</h2>
+      <div class="cv-toolbar"><span class="cv-chip" data-active="true">All <button class="cv-chip-remove">×</button></span><span class="cv-chip">Open</span><span class="cv-chip">Closed</span><span class="cv-toolbar-spacer"></span><input class="cv-input" placeholder="Filter…" style="max-width:12rem" /></div>
+      <div class="cv-table-shell" style="margin-bottom:var(--cv-space-4)">
+        <table class="cv-table cv-table-hover cv-table-selectable">
+          <thead><tr><th class="cv-th-sort" aria-sort="ascending">Arm</th><th>Runtime</th><th>Score</th></tr></thead>
+          <tbody>
+            <tr aria-selected="true"><td>arm_7f3a…</td><td>—sealed—</td><td>0.82</td></tr>
+            <tr><td>arm_c19d…</td><td>—sealed—</td><td>0.79</td></tr>
+          </tbody>
+        </table>
+        <div class="cv-table-footer"><span>2 arms</span><div class="cv-pagination"><button class="cv-page">‹</button><button class="cv-page" aria-current="page">1</button><button class="cv-page">2</button><button class="cv-page">›</button></div></div>
+      </div>
+      <nav class="cv-breadcrumbs" style="margin-bottom:var(--cv-space-3)"><a>Trials</a><span class="cv-breadcrumb-sep">/</span><a>Design eval</a><span class="cv-breadcrumb-sep">/</span><span>Arm 7f3a</span></nav>
+      <div class="cv-tabs" style="margin-bottom:var(--cv-space-3)"><button class="cv-tab" aria-selected="true">Overview</button><button class="cv-tab">Logs</button><button class="cv-tab">Raw</button></div>
+      <div class="cv-code-header"><span>seed.json</span><span>json</span></div>
+      <pre class="cv-code">{ "seed": 42, "arms": ["arm_7f3a", "arm_c19d"] }</pre>
+    </section>
+
+    <!-- APPLICATION -->
+    <section class="lab-block" id="application">
+      <p class="lab-eyebrow">Shell</p><h2>Application</h2>
+      <div class="cv-page-header"><div class="cv-page-heading"><h3 class="cv-page-title">Trials</h3><p class="cv-page-subtitle">Blinded A/B evaluation runs</p></div><div class="cv-page-actions"><button class="cv-action cv-action-secondary">Import</button><button class="cv-action cv-action-primary">New trial</button></div></div>
+      <div class="cv-master-detail">
+        <div class="cv-pane"><div class="cv-pane-header">Navigation</div><div class="cv-pane-body"><nav class="cv-nav"><div class="cv-nav-section-label">Workspace</div><a class="cv-nav-item" aria-current="page"><span class="cv-nav-item-icon">◈</span> Trials</a><a class="cv-nav-item"><span class="cv-nav-item-icon">◇</span> Runtimes</a><a class="cv-nav-item"><span class="cv-nav-item-icon">⚙</span> Settings</a></nav></div></div>
+        <div class="cv-pane"><div class="cv-pane-header">Detail</div><div class="cv-pane-body"><div class="cv-status-strip"><div class="cv-status-dot cv-status-dot-success"></div> Locked reveal · 128/200 trials</div><div class="cv-kv" style="margin-top:var(--cv-space-4)"><span class="cv-kv-key">Rule</span><span class="cv-kv-value">min-trials: 200</span><span class="cv-kv-key">Seed</span><span class="cv-kv-value">42</span></div><div class="lab-row" style="margin-top:var(--cv-space-4)"><span class="cv-model-control">◆ opus <span class="cv-kbd">⌥M</span></span><button class="cv-action cv-action-ghost" id="openModal">Open modal</button></div></div></div>
+      </div>
+      <div class="lab-grid" style="margin-top:var(--cv-space-4)">
+        <div class="cv-menu"><div class="cv-menu-item">Duplicate</div><div class="cv-menu-item">Export</div><div class="cv-menu-sep"></div><div class="cv-menu-item cv-menu-item-danger">Delete</div></div>
+        <div class="cv-option-card" aria-checked="true"><strong>Locked reveal</strong><span class="cv-field-hint">Unblind only at the committed stopping rule.</span></div>
+        <div class="cv-hovercard"><strong>arm_7f3a…</strong><p class="cv-field-hint">Opaque handle. Runtime sealed until reveal.</p></div>
+      </div>
+    </section>
+
+    <!-- AGENT -->
+    <section class="lab-block" id="agent">
+      <p class="lab-eyebrow">Transcript</p><h2>Agent anatomy</h2>
+      <div class="cv-turn cv-turn-agent"><div class="cv-turn-avatar"><span class="cv-avatar">K</span></div><div class="cv-turn-body">
+        <span class="cv-turn-role">Assistant</span>
+        <div class="cv-tool"><div class="cv-tool-header"><span class="cv-tool-name">exec</span><span class="cv-tool-status cv-tool-status-ok">✓ done</span></div><div class="cv-tool-body"><div class="cv-param-row"><span class="cv-param-key">command</span><span class="cv-param-value">npm run check</span></div><details class="cv-payload"><summary class="cv-payload-summary">output</summary><div class="cv-payload-body">✓ PASS — coverage complete</div></details></div></div>
+        <div class="cv-work-group"><span class="cv-work-group-label">Work</span><div class="cv-work-step cv-work-step-done">Seal envelope</div><div class="cv-work-step cv-work-step-active">Route arms</div><div class="cv-work-step cv-work-step-pending">Reveal</div></div>
+      </div></div>
+      <div class="cv-approval" style="margin-bottom:var(--cv-space-4)"><div class="cv-approval-header">⚠ Approval required</div><div class="cv-approval-body"><pre class="cv-approval-preview">rm -rf ./cache</pre></div><div class="cv-approval-actions"><button class="cv-action cv-action-primary">Approve</button><button class="cv-action cv-action-secondary">Deny</button><span class="cv-approval-queue-count">+2 queued</span></div></div>
+      <div class="cv-compaction">context compacted</div>
+      <div class="cv-activity"><span class="cv-activity-pulse"></span> thinking…</div>
+    </section>
+
+    <!-- BLOCKS -->
+    <section class="lab-block" id="blocks">
+      <p class="lab-eyebrow">Composed</p><h2>Page blocks</h2>
+      <nav class="cv-navbar" style="padding-inline:0"><span class="cv-navbar-brand"><span class="lab-dot"></span> Coven</span><span class="cv-navbar-links"><a>Product</a><a>Docs</a><a>Pricing</a></span><span class="cv-navbar-spacer"></span><button class="cv-action cv-action-primary">Start</button></nav>
+      <div class="cv-stats" style="margin:var(--cv-space-5) 0"><div class="cv-stat"><span class="cv-stat-value">6</span><span class="cv-stat-label">layers</span></div><div class="cv-stat"><span class="cv-stat-value">80+</span><span class="cv-stat-label">components</span></div><div class="cv-stat"><span class="cv-stat-value">2</span><span class="cv-stat-label">themes</span></div></div>
+      <div class="cv-feature-grid" style="margin-bottom:var(--cv-space-5)">
+        <div class="cv-feature"><div class="cv-feature-icon">◈</div><div class="cv-feature-title">Token-first</div><p class="cv-feature-copy">One semantic contract, light &amp; dark.</p></div>
+        <div class="cv-feature"><div class="cv-feature-icon">◇</div><div class="cv-feature-title">Framework-neutral</div><p class="cv-feature-copy">Plain classes, your components.</p></div>
+        <div class="cv-feature"><div class="cv-feature-icon">✦</div><div class="cv-feature-title">Opt-in candidates</div><p class="cv-feature-copy">Pull only what you compose.</p></div>
+      </div>
+      <div class="cv-pricing-grid" style="margin-bottom:var(--cv-space-5)">
+        <div class="cv-price-card"><span class="cv-price-tier">Core</span><div class="cv-price-amount">Free</div><ul class="cv-price-features"><li>Tokens</li><li>Primitives</li></ul><button class="cv-action cv-action-secondary">Use core</button></div>
+        <div class="cv-price-card cv-price-card-featured"><span class="cv-price-tier">Full</span><div class="cv-price-amount">All<small>/candidates</small></div><ul class="cv-price-features"><li>Controls + data</li><li>App + agent</li><li>Blocks</li></ul><button class="cv-action cv-action-primary">Import all</button></div>
+      </div>
+      <div class="cv-testimonial"><p class="cv-testimonial-quote">"One recognizable hand across every surface."</p><div class="cv-testimonial-author"><span class="cv-avatar">V</span><div><div class="cv-testimonial-name">Val</div><div class="cv-testimonial-role">OpenCoven</div></div></div></div>
+    </section>
   </div>
 
-  <script>
-    var accents = ['accent-primary','accent-secondary','status-success','status-warning','status-danger','status-info',
-      'bg-surface','bg-elevated','surface-interactive','border-strong'];
-    var wrap = document.getElementById('swatches');
-    accents.forEach(function(name){
-      var cell = document.createElement('div');
-      var sw = document.createElement('div'); sw.className='swatch';
-      sw.style.background = 'var(--cv-'+name+')';
-      var lbl = document.createElement('div'); lbl.className='swatch-label'; lbl.textContent='--cv-'+name;
-      cell.appendChild(sw); cell.appendChild(lbl); wrap.appendChild(cell);
-    });
-    document.getElementById('themeToggle').addEventListener('click', function(){
-      var root = document.documentElement;
-      root.setAttribute('data-cv-theme', root.getAttribute('data-cv-theme')==='dark' ? 'light' : 'dark');
-    });
-  </script>
+  <footer class="cv-footer">
+    <div class="cv-footer-bottom"><span>coven-design · authored via the double-blind method · MIT</span><a href="https://github.com/OpenCoven/coven-design-system" style="color:var(--cv-text-secondary)">GitHub</a></div>
+  </footer>
+</div>
+
+<!-- modal (toggled) -->
+<div class="cv-scrim" id="modal" hidden><div class="cv-modal"><div class="cv-modal-header"><span class="cv-modal-title">Commit stopping rule</span><button class="cv-alert-dismiss" id="closeModal">×</button></div><div class="cv-modal-body">Once committed, the rule is immutable — no mid-trial peek.</div><div class="cv-modal-footer"><button class="cv-action cv-action-secondary" id="cancelModal">Cancel</button><button class="cv-action cv-action-primary">Commit</button></div></div></div>
+
+<script>
+  var accents=['accent-primary','accent-secondary','status-success','status-warning','status-danger','status-info','bg-surface','bg-elevated','surface-interactive','surface-accent-soft','border-strong','text-muted'];
+  var wrap=document.getElementById('swatches');
+  accents.forEach(function(n){var c=document.createElement('div');var s=document.createElement('div');s.className='swatch';s.style.background='var(--cv-'+n+')';var l=document.createElement('div');l.className='swatch-label';l.textContent='--cv-'+n;c.appendChild(s);c.appendChild(l);wrap.appendChild(c);});
+  document.getElementById('themeToggle').addEventListener('click',function(){var r=document.documentElement;r.setAttribute('data-cv-theme',r.getAttribute('data-cv-theme')==='dark'?'light':'dark');});
+  var modal=document.getElementById('modal');
+  document.getElementById('openModal').addEventListener('click',function(){modal.hidden=false;});
+  function close(){modal.hidden=true;}
+  document.getElementById('closeModal').addEventListener('click',close);
+  document.getElementById('cancelModal').addEventListener('click',close);
+  modal.addEventListener('click',function(e){if(e.target===modal)close();});
+  document.querySelectorAll('.cv-tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.cv-tab').forEach(function(x){x.setAttribute('aria-selected','false');});t.setAttribute('aria-selected','true');});});
+  document.querySelectorAll('.cv-segmented-item').forEach(function(t){t.addEventListener('click',function(){t.parentNode.querySelectorAll('.cv-segmented-item').forEach(function(x){x.removeAttribute('data-active');});t.setAttribute('data-active','true');});});
+</script>
 </body>
 </html>

@@ -1,5 +1,67 @@
 /*
  * coven-design · candidate/agent.css
- * Opt-in, not-yet-canonical. Excluded from styles.css until validated in
- * multiple consumers. Composes existing --cv-* tokens and .cv-* primitives.
+ * Agent transcript anatomy: approvals, tool rows, disclosures, work groups.
+ * Opt-in. Composes --cv-* tokens.
  */
+
+/* ---- Turn ---- */
+.cv-turn { display: flex; gap: var(--cv-space-3); padding: var(--cv-space-3) 0; }
+.cv-turn-avatar { flex: none; }
+.cv-turn-body { flex: 1; display: flex; flex-direction: column; gap: var(--cv-space-2); min-width: 0; }
+.cv-turn-role { font-size: var(--cv-font-size-xs); font-weight: var(--cv-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.06em; color: var(--cv-text-muted); }
+.cv-turn-user .cv-turn-role { color: var(--cv-accent-secondary); }
+.cv-turn-agent .cv-turn-role { color: var(--cv-accent-primary); }
+.cv-turn-recap { padding: var(--cv-space-2) var(--cv-space-3); background: var(--cv-surface-card-strong); border-radius: var(--cv-radius-control); color: var(--cv-text-secondary); font-size: var(--cv-font-size-sm); }
+
+/* ---- Tool call row ---- */
+.cv-tool { border: 1px solid var(--cv-border-subtle); border-radius: var(--cv-radius-surface); overflow: hidden; }
+.cv-tool-header { display: flex; align-items: center; gap: var(--cv-space-2); padding: var(--cv-space-2) var(--cv-space-3); background: var(--cv-surface-card-strong); font-size: var(--cv-font-size-sm); }
+.cv-tool-name { font-family: var(--cv-font-code); font-weight: var(--cv-font-weight-medium); color: var(--cv-text-primary); }
+.cv-tool-status { margin-inline-start: auto; display: inline-flex; align-items: center; gap: var(--cv-space-1); font-size: var(--cv-font-size-xs); }
+.cv-tool-status-running { color: var(--cv-status-info); }
+.cv-tool-status-ok { color: var(--cv-status-success); }
+.cv-tool-status-error { color: var(--cv-status-danger); }
+.cv-tool-body { padding: var(--cv-space-3); }
+
+/* ---- Tool parameter rows (key/value) ---- */
+.cv-param-row { display: grid; grid-template-columns: minmax(5rem, max-content) 1fr; gap: var(--cv-space-2) var(--cv-space-3); font-size: var(--cv-font-size-sm); font-family: var(--cv-font-code); }
+.cv-param-key { color: var(--cv-text-muted); }
+.cv-param-value { color: var(--cv-text-primary); word-break: break-word; }
+
+/* ---- JSON / payload disclosure ---- */
+.cv-payload { border: 1px solid var(--cv-border-subtle); border-radius: var(--cv-radius-surface); }
+.cv-payload-summary { display: flex; align-items: center; gap: var(--cv-space-2); padding: var(--cv-space-2) var(--cv-space-3); cursor: pointer; font-size: var(--cv-font-size-xs); color: var(--cv-text-muted); list-style: none; font-family: var(--cv-font-code); }
+.cv-payload-summary::-webkit-details-marker { display: none; }
+.cv-payload-summary::before { content: "▸"; transition: transform var(--cv-motion-duration-fast) var(--cv-motion-ease-standard); }
+.cv-payload[open] .cv-payload-summary::before { transform: rotate(90deg); }
+.cv-payload-body { padding: var(--cv-space-3); background: var(--cv-bg-recessed); font-family: var(--cv-font-code); font-size: var(--cv-font-size-xs); color: var(--cv-text-secondary); overflow-x: auto; }
+
+/* ---- Approval card ---- */
+.cv-approval { border: 1px solid var(--cv-border-accent); border-radius: var(--cv-radius-surface); background: var(--cv-surface-accent-soft); overflow: hidden; }
+.cv-approval-header { display: flex; align-items: center; gap: var(--cv-space-2); padding: var(--cv-space-3) var(--cv-space-4); font-weight: var(--cv-font-weight-semibold); color: var(--cv-accent-primary); }
+.cv-approval-body { padding: 0 var(--cv-space-4) var(--cv-space-3); }
+.cv-approval-preview { font-family: var(--cv-font-code); font-size: var(--cv-font-size-xs); background: var(--cv-bg-recessed); border-radius: var(--cv-radius-inset); padding: var(--cv-space-3); color: var(--cv-text-primary); overflow-x: auto; white-space: pre-wrap; }
+.cv-approval-actions { display: flex; gap: var(--cv-space-2); padding: var(--cv-space-3) var(--cv-space-4); background: var(--cv-surface-card); border-block-start: 1px solid var(--cv-border-subtle); }
+.cv-approval-queue { display: flex; flex-direction: column; gap: var(--cv-space-2); }
+.cv-approval-queue-count { font-size: var(--cv-font-size-xs); color: var(--cv-text-muted); }
+
+/* ---- Work group ---- */
+.cv-work-group { border-inline-start: 2px solid var(--cv-border-subtle); padding-inline-start: var(--cv-space-4); display: flex; flex-direction: column; gap: var(--cv-space-2); }
+.cv-work-group-label { font-size: var(--cv-font-size-xs); font-weight: var(--cv-font-weight-medium); color: var(--cv-text-muted); }
+.cv-work-step { display: flex; align-items: center; gap: var(--cv-space-2); font-size: var(--cv-font-size-sm); color: var(--cv-text-secondary); }
+.cv-work-step-done::before { content: "✓"; color: var(--cv-status-success); }
+.cv-work-step-active::before { content: "●"; color: var(--cv-status-info); }
+.cv-work-step-pending::before { content: "○"; color: var(--cv-text-muted); }
+
+/* ---- Compaction marker ---- */
+.cv-compaction { display: flex; align-items: center; gap: var(--cv-space-3); padding: var(--cv-space-2) 0; color: var(--cv-text-muted); font-size: var(--cv-font-size-xs); }
+.cv-compaction::before, .cv-compaction::after { content: ""; flex: 1; height: 1px; background: var(--cv-border-subtle); }
+
+/* ---- Activity indicator ---- */
+.cv-activity { display: inline-flex; align-items: center; gap: var(--cv-space-2); font-size: var(--cv-font-size-sm); color: var(--cv-text-muted); }
+.cv-activity-pulse { width: 0.5rem; height: 0.5rem; border-radius: var(--cv-radius-round); background: var(--cv-accent-primary); animation: cv-pulse 1.2s ease-in-out infinite; }
+@keyframes cv-pulse { 0%,100% { opacity: 0.3; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1); } }
+
+/* ---- Model control ---- */
+.cv-model-control { display: inline-flex; align-items: center; gap: var(--cv-space-2); padding: var(--cv-space-1) var(--cv-space-3); border: 1px solid var(--cv-border-subtle); border-radius: var(--cv-radius-round); background: var(--cv-surface-card); font-size: var(--cv-font-size-sm); cursor: pointer; }
+.cv-model-control:hover { border-color: var(--cv-border-accent); }
