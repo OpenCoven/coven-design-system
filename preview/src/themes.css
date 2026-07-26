@@ -1,0 +1,121 @@
+/*
+ * coven-design · themes.css
+ * Semantic role tokens resolved for light and dark. Consumers reference
+ * only --cv-bg-*, --cv-text-*, --cv-border-*, --cv-accent-*, --cv-focus-*,
+ * --cv-surface-*, --cv-status-* — never raw palette values.
+ */
+
+:root,
+[data-cv-theme="light"] {
+  color-scheme: light;
+
+  --cv-bg-page:              var(--cv-palette-paper-0);
+  --cv-bg-surface:           var(--cv-palette-ink-0);
+  --cv-bg-elevated:          var(--cv-palette-ink-0);
+  --cv-bg-recessed:          var(--cv-palette-paper-50);
+  --cv-bg-overlay:           rgb(18 13 24 / 0.40);
+  --cv-bg-interactive:       var(--cv-palette-ink-100);
+  --cv-bg-interactive-hover: var(--cv-palette-ink-200);
+  --cv-bg-accent-soft:       color-mix(in oklab, var(--cv-palette-violet-500) 14%, transparent);
+  --cv-bg-secondary-soft:    color-mix(in oklab, var(--cv-palette-cyan-500) 14%, transparent);
+
+  --cv-text-primary:   var(--cv-palette-ink-900);
+  --cv-text-secondary: var(--cv-palette-ink-700);
+  --cv-text-muted:     var(--cv-palette-ink-500);
+  --cv-text-inverse:   var(--cv-palette-ink-0);
+  --cv-text-link:      var(--cv-palette-violet-700);
+
+  --cv-border-subtle: var(--cv-palette-ink-200);
+  --cv-border-strong: var(--cv-palette-ink-300);
+  --cv-border-accent: var(--cv-palette-violet-500);
+  --cv-border-focus:  var(--cv-palette-violet-600);
+
+  --cv-accent-primary:        var(--cv-palette-violet-600);
+  --cv-accent-secondary:      var(--cv-palette-cyan-600);
+  --cv-accent-primary-soft:   color-mix(in oklab, var(--cv-palette-violet-500) 18%, transparent);
+  --cv-accent-secondary-soft: color-mix(in oklab, var(--cv-palette-cyan-500) 18%, transparent);
+
+  --cv-focus-ring:        0 0 0 3px color-mix(in oklab, var(--cv-palette-violet-500) 45%, transparent);
+  --cv-focus-ring-offset: var(--cv-bg-page);
+
+  --cv-surface-card:              var(--cv-bg-surface);
+  --cv-surface-card-strong:       var(--cv-palette-paper-50);
+  --cv-surface-overlay:           var(--cv-bg-elevated);
+  --cv-surface-interactive:       var(--cv-bg-interactive);
+  --cv-surface-interactive-hover: var(--cv-bg-interactive-hover);
+  --cv-surface-accent-soft:       var(--cv-bg-accent-soft);
+  --cv-surface-secondary-soft:    var(--cv-bg-secondary-soft);
+  --cv-chart-line:                var(--cv-palette-violet-500);
+  --cv-selection-bg:              color-mix(in oklab, var(--cv-palette-violet-500) 28%, transparent);
+
+  --cv-status-success: var(--cv-palette-emerald-500);
+  --cv-status-warning: var(--cv-palette-amber-500);
+  --cv-status-danger:  var(--cv-palette-rose-500);
+  --cv-status-info:    var(--cv-palette-cyan-600);
+}
+
+[data-cv-theme="dark"] {
+  color-scheme: dark;
+
+  --cv-bg-page:              var(--cv-palette-ink-950);
+  --cv-bg-surface:           var(--cv-palette-ink-900);
+  --cv-bg-elevated:          var(--cv-palette-ink-800);
+  --cv-bg-recessed:          var(--cv-palette-ink-950);
+  --cv-bg-overlay:           rgb(4 2 8 / 0.60);
+  --cv-bg-interactive:       var(--cv-palette-ink-800);
+  --cv-bg-interactive-hover: var(--cv-palette-ink-700);
+  --cv-bg-accent-soft:       color-mix(in oklab, var(--cv-palette-violet-500) 22%, transparent);
+  --cv-bg-secondary-soft:    color-mix(in oklab, var(--cv-palette-cyan-500) 20%, transparent);
+
+  --cv-text-primary:   var(--cv-palette-ink-100);
+  --cv-text-secondary: var(--cv-palette-ink-300);
+  --cv-text-muted:     var(--cv-palette-ink-400);
+  --cv-text-inverse:   var(--cv-palette-ink-950);
+  --cv-text-link:      var(--cv-palette-violet-400);
+
+  --cv-border-subtle: rgb(255 255 255 / 0.10);
+  --cv-border-strong: rgb(255 255 255 / 0.18);
+  --cv-border-accent: var(--cv-palette-violet-500);
+  --cv-border-focus:  var(--cv-palette-violet-400);
+
+  --cv-accent-primary:        var(--cv-palette-violet-500);
+  --cv-accent-secondary:      var(--cv-palette-cyan-500);
+  --cv-accent-primary-soft:   color-mix(in oklab, var(--cv-palette-violet-500) 26%, transparent);
+  --cv-accent-secondary-soft: color-mix(in oklab, var(--cv-palette-cyan-500) 24%, transparent);
+
+  --cv-focus-ring:        0 0 0 3px color-mix(in oklab, var(--cv-palette-violet-400) 55%, transparent);
+  --cv-focus-ring-offset: var(--cv-bg-page);
+
+  --cv-surface-card:              var(--cv-bg-surface);
+  --cv-surface-card-strong:       var(--cv-bg-elevated);
+  --cv-surface-overlay:           var(--cv-bg-elevated);
+  --cv-surface-interactive:       var(--cv-bg-interactive);
+  --cv-surface-interactive-hover: var(--cv-bg-interactive-hover);
+  --cv-surface-accent-soft:       var(--cv-bg-accent-soft);
+  --cv-surface-secondary-soft:    var(--cv-bg-secondary-soft);
+  --cv-chart-line:                var(--cv-palette-violet-400);
+  --cv-selection-bg:              color-mix(in oklab, var(--cv-palette-violet-400) 34%, transparent);
+
+  --cv-status-success: var(--cv-palette-emerald-500);
+  --cv-status-warning: var(--cv-palette-amber-500);
+  --cv-status-danger:  var(--cv-palette-rose-500);
+  --cv-status-info:    var(--cv-palette-cyan-500);
+}
+
+/* Follow OS preference when no explicit data-cv-theme is set. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-cv-theme]) {
+    color-scheme: dark;
+    --cv-bg-page: var(--cv-palette-ink-950);
+    --cv-bg-surface: var(--cv-palette-ink-900);
+    --cv-bg-elevated: var(--cv-palette-ink-800);
+    --cv-bg-recessed: var(--cv-palette-ink-950);
+    --cv-text-primary: var(--cv-palette-ink-100);
+    --cv-text-secondary: var(--cv-palette-ink-300);
+    --cv-text-muted: var(--cv-palette-ink-400);
+    --cv-border-subtle: rgb(255 255 255 / 0.10);
+    --cv-border-strong: rgb(255 255 255 / 0.18);
+    --cv-accent-primary: var(--cv-palette-violet-500);
+    --cv-text-link: var(--cv-palette-violet-400);
+  }
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-cv-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>coven-design · reference surface</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+  <link rel="stylesheet" href="./src/themes/product.css" />
+  <style>
+    .lab-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--cv-space-4); padding: var(--cv-space-4) var(--cv-layout-gutter);
+      border-bottom: 1px solid var(--cv-border-subtle);
+      position: sticky; top: 0; background: var(--cv-bg-page); z-index: 10;
+    }
+    .lab-brand { display: flex; align-items: center; gap: var(--cv-space-3); font-weight: var(--cv-font-weight-semibold); }
+    .lab-dot { width: 1.1rem; height: 1.1rem; border-radius: var(--cv-radius-round);
+      background: linear-gradient(135deg, var(--cv-accent-primary), var(--cv-accent-secondary)); }
+    .lab-grid { display: grid; gap: var(--cv-space-4); grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+    .swatch { border-radius: var(--cv-radius-inset); height: 3rem; border: 1px solid var(--cv-border-subtle); margin-bottom: var(--cv-space-2); }
+    .swatch-label { font-size: var(--cv-font-size-xs); color: var(--cv-text-muted); font-family: var(--cv-font-code); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--cv-space-3); align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="cv-app-surface">
+    <div class="lab-topbar">
+      <div class="lab-brand"><span class="lab-dot"></span> coven-design <span class="cv-pill">v0.1.0</span></div>
+      <button class="cv-action cv-action-secondary" id="themeToggle" type="button">Toggle theme</button>
+    </div>
+
+    <header class="cv-hero">
+      <p class="cv-eyebrow">OpenCoven surface language</p>
+      <h1 class="cv-hero-title">A shared hand for every familiar.</h1>
+      <p class="cv-hero-lede">Canonical tokens, foundations, and framework-neutral primitives — so CastCodes, Coven, the harness cockpits, and docs feel like one craft while each keeps its own behavior.</p>
+      <div class="row">
+        <a class="cv-action cv-action-primary" href="#tokens">Explore tokens</a>
+        <a class="cv-action cv-action-ghost" href="https://github.com/OpenCoven/coven-design">View source</a>
+      </div>
+    </header>
+
+    <section class="cv-section" id="tokens">
+      <div class="cv-section-header"><div class="cv-section-heading">
+        <p class="cv-eyebrow">Palette</p>
+        <h2 class="cv-section-title">Accent &amp; status</h2>
+        <p class="cv-section-copy">Twilight violet leads, familiar-glow cyan supports, status rounds it out.</p>
+      </div></div>
+      <div class="lab-grid" id="swatches"></div>
+    </section>
+
+    <section class="cv-section">
+      <div class="cv-section-header"><div class="cv-section-heading">
+        <p class="cv-eyebrow">Primitives</p>
+        <h2 class="cv-section-title">Actions, cards, controls</h2>
+      </div></div>
+      <div class="row" style="margin-bottom: var(--cv-space-5)">
+        <button class="cv-action cv-action-primary">Primary</button>
+        <button class="cv-action cv-action-secondary">Secondary</button>
+        <button class="cv-action cv-action-ghost">Ghost</button>
+        <span class="cv-segmented">
+          <button class="cv-segmented-item" data-active="true">Tokens</button>
+          <button class="cv-segmented-item">Themes</button>
+          <button class="cv-segmented-item">Components</button>
+        </span>
+      </div>
+      <div class="lab-grid">
+        <div class="cv-card cv-card-interactive"><h3 class="cv-section-title" style="font-size:var(--cv-font-size-lg)">Card</h3><p class="cv-section-copy">Interactive surface with elevation and accent-on-hover.</p></div>
+        <div class="cv-card"><h3 class="cv-section-title" style="font-size:var(--cv-font-size-lg)">Static card</h3><p class="cv-section-copy">Resting surface. <span class="cv-pill">pill</span></p></div>
+      </div>
+    </section>
+
+    <footer class="cv-section" style="border-top:1px solid var(--cv-border-subtle); color:var(--cv-text-muted); font-size:var(--cv-font-size-sm)">
+      coven-design · authored start-to-finish for OpenCoven via the double-blind method · MIT
+    </footer>
+  </div>
+
+  <script>
+    var accents = ['accent-primary','accent-secondary','status-success','status-warning','status-danger','status-info',
+      'bg-surface','bg-elevated','surface-interactive','border-strong'];
+    var wrap = document.getElementById('swatches');
+    accents.forEach(function(name){
+      var cell = document.createElement('div');
+      var sw = document.createElement('div'); sw.className='swatch';
+      sw.style.background = 'var(--cv-'+name+')';
+      var lbl = document.createElement('div'); lbl.className='swatch-label'; lbl.textContent='--cv-'+name;
+      cell.appendChild(sw); cell.appendChild(lbl); wrap.appendChild(cell);
+    });
+    document.getElementById('themeToggle').addEventListener('click', function(){
+      var root = document.documentElement;
+      root.setAttribute('data-cv-theme', root.getAttribute('data-cv-theme')==='dark' ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>

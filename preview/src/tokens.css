@@ -1,0 +1,117 @@
+/*
+ * coven-design · tokens.css
+ * Canonical raw design primitives for OpenCoven surfaces.
+ * Prefix: --cv-  ·  Raw scales only; semantics resolve in themes.css.
+ * Authored start-to-finish for OpenCoven via the double-blind method.
+ */
+
+:root {
+  /* ---- Palette · neutrals (ink) ---- */
+  --cv-palette-ink-950: #120d18;
+  --cv-palette-ink-900: #1b1524;
+  --cv-palette-ink-800: #2a2238;
+  --cv-palette-ink-700: #3f3550;
+  --cv-palette-ink-600: #5b4f72;
+  --cv-palette-ink-500: #7a6d93;
+  --cv-palette-ink-400: #9c8fb3;
+  --cv-palette-ink-300: #bdb3cd;
+  --cv-palette-ink-200: #dfd8e8;
+  --cv-palette-ink-100: #f3eff7;
+  --cv-palette-ink-0:   #ffffff;
+
+  /* ---- Palette · warm light neutrals (paper) ---- */
+  --cv-palette-paper-0:   #fffdf7;
+  --cv-palette-paper-50:  #f6efe5;
+  --cv-palette-paper-100: #ebe1d4;
+
+  /* ---- Palette · twilight accent (violet) ---- */
+  --cv-palette-violet-700: #6f40db;
+  --cv-palette-violet-600: #8254eb;
+  --cv-palette-violet-500: #9a71ff;
+  --cv-palette-violet-400: #b69cff;
+
+  /* ---- Palette · familiar glow accent (cyan) ---- */
+  --cv-palette-cyan-600: #1db7cf;
+  --cv-palette-cyan-500: #31d6ea;
+  --cv-palette-cyan-400: #66e5f2;
+
+  /* ---- Palette · status ---- */
+  --cv-palette-emerald-500: #30c17d;
+  --cv-palette-amber-500:   #f0b24c;
+  --cv-palette-rose-500:    #ea6d86;
+
+  /* ---- Spacing (4px root) ---- */
+  --cv-space-0: 0;
+  --cv-space-1: 0.25rem;
+  --cv-space-2: 0.5rem;
+  --cv-space-3: 0.75rem;
+  --cv-space-4: 1rem;
+  --cv-space-5: 1.25rem;
+  --cv-space-6: 1.5rem;
+  --cv-space-8: 2rem;
+  --cv-space-10: 2.5rem;
+  --cv-space-12: 3rem;
+  --cv-space-16: 4rem;
+  --cv-space-20: 5rem;
+  --cv-space-24: 6rem;
+
+  /* ---- Type scale ---- */
+  --cv-font-size-xs:  0.75rem;
+  --cv-font-size-sm:  0.875rem;
+  --cv-font-size-md:  1rem;
+  --cv-font-size-lg:  1.125rem;
+  --cv-font-size-xl:  1.375rem;
+  --cv-font-size-2xl: 1.75rem;
+  --cv-font-size-3xl: 2.25rem;
+  --cv-font-size-4xl: 3rem;
+  --cv-font-size-5xl: 3.75rem;
+
+  --cv-line-height-tight: 1.15;
+  --cv-line-height-body:  1.55;
+  --cv-line-height-loose: 1.75;
+
+  --cv-font-weight-regular:  400;
+  --cv-font-weight-medium:   500;
+  --cv-font-weight-semibold: 600;
+  --cv-font-weight-bold:     700;
+
+  /* ---- Radius ---- */
+  --cv-radius-0: 0;
+  --cv-radius-1: 0.125rem;
+  --cv-radius-2: 0.25rem;
+  --cv-radius-3: 0.5rem;
+  --cv-radius-4: 0.75rem;
+  --cv-radius-5: 1rem;
+  --cv-radius-6: 1.5rem;
+  --cv-radius-full: 9999px;
+
+  /* Semantic radius roles — prefer these over raw scale. */
+  --cv-radius-surface: var(--cv-radius-4);
+  --cv-radius-control: var(--cv-radius-4);
+  --cv-radius-inset:   var(--cv-radius-2);
+  --cv-radius-round:   var(--cv-radius-full);
+
+  /* ---- Elevation ---- */
+  --cv-elevation-0: none;
+  --cv-elevation-1: 0 1px 2px rgb(18 13 24 / 0.08), 0 1px 1px rgb(18 13 24 / 0.04);
+  --cv-elevation-2: 0 4px 12px rgb(18 13 24 / 0.12), 0 2px 4px rgb(18 13 24 / 0.06);
+  --cv-elevation-3: 0 12px 32px rgb(18 13 24 / 0.20), 0 4px 8px rgb(18 13 24 / 0.08);
+  --cv-elevation-overlay: 0 24px 64px rgb(18 13 24 / 0.32);
+
+  /* ---- Motion ---- */
+  --cv-motion-duration-fast:   90ms;
+  --cv-motion-duration-base:   140ms;
+  --cv-motion-duration-slow:   220ms;
+  --cv-motion-duration-slower: 320ms;
+  --cv-motion-ease-standard:   cubic-bezier(.2, .8, .2, 1);
+  --cv-motion-ease-emphasis:   cubic-bezier(.16, 1, .3, 1);
+  --cv-motion-ease-decelerate: cubic-bezier(.05, .7, .1, 1);
+  --cv-motion-ease-accelerate: cubic-bezier(.4, 0, 1, 1);
+
+  /* ---- Layout ---- */
+  --cv-layout-content-max:        72rem;
+  --cv-layout-content-narrow:     40rem;
+  --cv-layout-control-min-height: 2.75rem;
+  --cv-layout-gutter:             clamp(1rem, 2vw, 1.5rem);
+  --cv-layout-shell-padding:      clamp(1rem, 3vw, 2rem);
+}

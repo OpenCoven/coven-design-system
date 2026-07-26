@@ -1,0 +1,146 @@
+/*
+ * coven-design · components.css
+ * Stable, framework-neutral primitives. Semantic tokens only — no app logic.
+ */
+
+.cv-app-surface {
+  background: var(--cv-bg-page);
+  color: var(--cv-text-primary);
+  min-height: 100%;
+}
+
+/* ---- Hero ---- */
+.cv-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cv-space-5);
+  max-width: var(--cv-layout-content-max);
+  margin-inline: auto;
+  padding: var(--cv-space-16) var(--cv-layout-gutter);
+}
+.cv-hero-title {
+  font-size: var(--cv-font-size-4xl);
+  font-weight: var(--cv-font-weight-bold);
+  line-height: var(--cv-line-height-tight);
+  letter-spacing: -0.02em;
+}
+.cv-hero-lede {
+  color: var(--cv-text-secondary);
+  font-size: var(--cv-font-size-lg);
+  max-width: var(--cv-layout-content-narrow);
+}
+
+/* ---- Section ---- */
+.cv-section {
+  max-width: var(--cv-layout-content-max);
+  margin-inline: auto;
+  padding: var(--cv-space-12) var(--cv-layout-gutter);
+}
+.cv-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--cv-space-4);
+  margin-bottom: var(--cv-space-6);
+}
+.cv-section-heading { display: flex; flex-direction: column; gap: var(--cv-space-2); }
+.cv-eyebrow {
+  color: var(--cv-accent-primary);
+  font-size: var(--cv-font-size-xs);
+  font-weight: var(--cv-font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cv-section-title {
+  font-size: var(--cv-font-size-2xl);
+  font-weight: var(--cv-font-weight-semibold);
+  line-height: var(--cv-line-height-tight);
+}
+.cv-section-copy { color: var(--cv-text-secondary); max-width: var(--cv-layout-content-narrow); }
+
+/* ---- Card ---- */
+.cv-card {
+  background: var(--cv-surface-card);
+  border: 1px solid var(--cv-border-subtle);
+  border-radius: var(--cv-radius-surface);
+  box-shadow: var(--cv-elevation-1);
+  padding: var(--cv-space-5);
+}
+.cv-card-interactive {
+  cursor: pointer;
+  transition: border-color var(--cv-motion-duration-base) var(--cv-motion-ease-standard),
+    box-shadow var(--cv-motion-duration-base) var(--cv-motion-ease-standard),
+    transform var(--cv-motion-duration-base) var(--cv-motion-ease-standard);
+}
+.cv-card-interactive:hover {
+  border-color: var(--cv-border-accent);
+  box-shadow: var(--cv-elevation-2);
+  transform: translateY(-2px);
+}
+
+/* ---- Actions ---- */
+.cv-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cv-space-2);
+  min-height: var(--cv-layout-control-min-height);
+  padding: 0 var(--cv-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--cv-radius-control);
+  font-weight: var(--cv-font-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--cv-motion-duration-fast) var(--cv-motion-ease-standard),
+    border-color var(--cv-motion-duration-fast) var(--cv-motion-ease-standard);
+}
+.cv-action-primary {
+  background: var(--cv-accent-primary);
+  color: var(--cv-text-inverse);
+}
+.cv-action-primary:hover { background: var(--cv-palette-violet-700); }
+.cv-action-secondary {
+  background: var(--cv-surface-interactive);
+  color: var(--cv-text-primary);
+  border-color: var(--cv-border-subtle);
+}
+.cv-action-secondary:hover { background: var(--cv-surface-interactive-hover); }
+.cv-action-ghost { background: transparent; color: var(--cv-text-secondary); }
+.cv-action-ghost:hover { background: var(--cv-surface-interactive); color: var(--cv-text-primary); }
+.cv-action-icon { padding: 0; width: var(--cv-layout-control-min-height); }
+
+/* ---- Segmented ---- */
+.cv-segmented {
+  display: inline-flex;
+  gap: var(--cv-space-1);
+  padding: var(--cv-space-1);
+  background: var(--cv-surface-interactive);
+  border-radius: var(--cv-radius-control);
+}
+.cv-segmented-item {
+  padding: var(--cv-space-2) var(--cv-space-3);
+  border: 0;
+  border-radius: var(--cv-radius-inset);
+  background: transparent;
+  color: var(--cv-text-secondary);
+  cursor: pointer;
+}
+.cv-segmented-item[aria-selected="true"],
+.cv-segmented-item[data-active="true"] {
+  background: var(--cv-surface-card);
+  color: var(--cv-text-primary);
+  box-shadow: var(--cv-elevation-1);
+}
+
+/* ---- Pill ---- */
+.cv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cv-space-1);
+  padding: var(--cv-space-1) var(--cv-space-3);
+  border-radius: var(--cv-radius-round);
+  background: var(--cv-surface-accent-soft);
+  color: var(--cv-accent-primary);
+  font-size: var(--cv-font-size-sm);
+  font-weight: var(--cv-font-weight-medium);
+}
