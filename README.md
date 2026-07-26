@@ -31,16 +31,16 @@ src/
 Distributed through immutable Git tags, not npm:
 
 ```sh
-bun add "git+https://github.com/OpenCoven/coven-design.git#v0.1.0"
+bun add "git+https://github.com/OpenCoven/coven-design-system.git#v0.1.0"
 ```
 
 ## Import
 
 ```css
-@import "@opencoven/coven-design";              /* complete contract */
-@import "@opencoven/coven-design/tokens.css";   /* focused entry points */
-@import "@opencoven/coven-design/typography.css";
-@import "@opencoven/coven-design/components.css";
+@import "@opencoven/coven-design-system";              /* complete contract */
+@import "@opencoven/coven-design-system/tokens.css";   /* focused entry points */
+@import "@opencoven/coven-design-system/typography.css";
+@import "@opencoven/coven-design-system/components.css";
 ```
 
 ## Boundaries
