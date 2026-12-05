@@ -1,5 +1,7 @@
 # coven-design
 
+<img src="https://raw.githubusercontent.com/OpenCoven/.github/93d44fab673718401cf8374d1a579813c163db1b/profile/assets/readme-kit/craft.svg" width="100%" alt="" />
+
 The shared visual foundation for **OpenCoven** surfaces: canonical design tokens, CSS foundations, component primitives, and agent guidance.
 
 A coven works by shared craft — many familiars, one recognizable hand. `coven-design` is that shared hand: a durable surface language that keeps CastCodes, Coven, the harness cockpits, docs, and integration surfaces visually coherent while each app keeps its own behavior.
